@@ -74,6 +74,8 @@ spec:
                         gateway.envoyproxy.io/owning-gateway-name: ${ProjectName}
                     topologyKey: topology.kubernetes.io/zone
           tolerations: []
+      envoyPDB:
+        maxUnavailable: ${VendorEnvoyGatewayProxy/PodDisruptionBudgetMaxUnavailable}
       envoyService:
         type: ClusterIP
 
