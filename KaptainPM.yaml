@@ -20,7 +20,7 @@ spec:
         sourceTwo:
           subPath: .
           fileName: KaptainPM.yaml
-          pattern: '^[[:space:]]*sourceTag:[[:space:]]*[''"]?distroless-v([0-9]+\.[0-9]+\.[0-9]+)[''"]?$'
+          pattern: '^[[:space:]]*sourceTag:[[:space:]]*[''"]?distroless-v([0-9]+\.[0-9]+\.[0-9]+)(@sha256:[0-9a-f]{64})?[''"]?$'
           prefixParts: '3'
   main:
     hooks:
@@ -33,4 +33,4 @@ spec:
         sourceRegistry: docker.io
         sourceNamespace: envoyproxy
         sourceImageName: envoy
-        sourceTag: 'distroless-v1.37.5'
+        sourceTag: 'distroless-v1.38.8@sha256:7ddf5ed97b84056026bbe2cf6f74e717d690bb7062e5a8ddc1bdd0e2015872e2'
