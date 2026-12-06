@@ -33,4 +33,4 @@ spec:
         sourceRegistry: docker.io
         sourceNamespace: envoyproxy
         sourceImageName: envoy
-        sourceTag: 'distroless-v1.38.8@sha256:7ddf5ed97b84056026bbe2cf6f74e717d690bb7062e5a8ddc1bdd0e2015872e2'
+        sourceTag: 'distroless-v1.39.6@sha256:1cac8b3a2f72d5a0918f54d7b49e68aae0b0ba325c2d50c8a9a3fff7a4d1f994'
