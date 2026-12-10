@@ -22,7 +22,6 @@ spec:
     type: Kubernetes
     kubernetes:
       envoyDeployment:
-        replicas: ${VendorEnvoyGatewayProxy/Replicas}
         strategy:
           type: RollingUpdate
           rollingUpdate:
@@ -74,6 +73,23 @@ spec:
                         gateway.envoyproxy.io/owning-gateway-name: ${ProjectName}
                     topologyKey: topology.kubernetes.io/zone
           tolerations: []
+      envoyHpa:
+        minReplicas: ${VendorEnvoyGatewayProxy/HorizontalPodAutoscalerMinReplicas}
+        maxReplicas: ${VendorEnvoyGatewayProxy/HorizontalPodAutoscalerMaxReplicas}
+        metrics:
+          - type: Resource
+            resource:
+              name: cpu
+              target:
+                type: Utilization
+                averageUtilization: ${VendorEnvoyGatewayProxy/HorizontalPodAutoscalerCpuUtilization}
+          - type: ContainerResource
+            containerResource:
+              name: memory
+              container: envoy
+              target:
+                type: Utilization
+                averageUtilization: ${VendorEnvoyGatewayProxy/HorizontalPodAutoscalerMemoryUtilization}
       envoyPDB:
         maxUnavailable: ${VendorEnvoyGatewayProxy/PodDisruptionBudgetMaxUnavailable}
       envoyService:
