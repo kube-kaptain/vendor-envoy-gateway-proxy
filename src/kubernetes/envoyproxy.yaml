@@ -77,9 +77,10 @@ spec:
         minReplicas: ${VendorEnvoyGatewayProxy/HorizontalPodAutoscalerMinReplicas}
         maxReplicas: ${VendorEnvoyGatewayProxy/HorizontalPodAutoscalerMaxReplicas}
         metrics:
-          - type: Resource
-            resource:
+          - type: ContainerResource
+            containerResource:
               name: cpu
+              container: envoy
               target:
                 type: Utilization
                 averageUtilization: ${VendorEnvoyGatewayProxy/HorizontalPodAutoscalerCpuUtilization}
