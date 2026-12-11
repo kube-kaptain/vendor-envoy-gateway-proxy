@@ -47,9 +47,6 @@ spec:
               type: RuntimeDefault
         pod:
           annotations:
-            prometheus.io/scrape: "true"
-            prometheus.io/port: "19001"
-            prometheus.io/path: "/stats/prometheus"
             kaptain.org/environment: ${Environment}
             kaptain.org/version: "${Version}"
             kaptain.org/project-name: ${ProjectName}
