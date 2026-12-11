@@ -141,6 +141,9 @@ spec:
       prometheus:
         disable: ${VendorEnvoyGatewayProxy/PrometheusMetricsDisable}
       sinks: [${VendorEnvoyGatewayProxy/MetricsSinks}]
+    # Logs active health check events for backends as JSON to stdout when true.
+    # Override the default expression with literal 'null' to turn it off.
+    healthCheckLog: ${VendorEnvoyGatewayProxy/HealthCheckLog}
   logging:
     level:
       default: ${VendorEnvoyGatewayProxy/LoggingLevel}
