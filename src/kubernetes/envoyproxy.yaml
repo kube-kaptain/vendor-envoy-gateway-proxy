@@ -47,9 +47,6 @@ spec:
               type: RuntimeDefault
         pod:
           annotations:
-            prometheus.io/scrape: "true"
-            prometheus.io/port: "19001"
-            prometheus.io/path: "/stats/prometheus"
             kaptain.org/environment: ${Environment}
             kaptain.org/version: "${Version}"
             kaptain.org/project-name: ${ProjectName}
@@ -77,9 +74,10 @@ spec:
         minReplicas: ${VendorEnvoyGatewayProxy/HorizontalPodAutoscalerMinReplicas}
         maxReplicas: ${VendorEnvoyGatewayProxy/HorizontalPodAutoscalerMaxReplicas}
         metrics:
-          - type: Resource
-            resource:
+          - type: ContainerResource
+            containerResource:
               name: cpu
+              container: envoy
               target:
                 type: Utilization
                 averageUtilization: ${VendorEnvoyGatewayProxy/HorizontalPodAutoscalerCpuUtilization}
@@ -143,6 +141,9 @@ spec:
       prometheus:
         disable: ${VendorEnvoyGatewayProxy/PrometheusMetricsDisable}
       sinks: [${VendorEnvoyGatewayProxy/MetricsSinks}]
+    # Logs active health check events for backends as JSON to stdout when true.
+    # Override the default expression with literal 'null' to turn it off.
+    healthCheckLog: ${VendorEnvoyGatewayProxy/HealthCheckLog}
   logging:
     level:
       default: ${VendorEnvoyGatewayProxy/LoggingLevel}

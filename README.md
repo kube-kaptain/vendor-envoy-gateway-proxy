@@ -35,11 +35,16 @@ data-plane deployment and service for this specific gateway.
 
 An `EnvoyProxy` resource (Envoy Gateway CRD). This configures the data-plane
 deployment and service that Envoy Gateway provisions on behalf of the `Gateway`
-above: replicas, rolling-update strategy, resource requests and limits,
-container security context, pod anti-affinity across nodes and zones,
-graceful-shutdown timings, JSON access logging to stdout, Prometheus
-metrics, and log level. The `container.image` field is where the
-retagged image produced by this repo is referenced.
+above: rolling-update strategy, resource requests and limits, container
+security context, pod anti-affinity across nodes and zones, a
+`HorizontalPodAutoscaler` on the `envoy` container's CPU and memory, a
+`PodDisruptionBudget`, graceful-shutdown timings, JSON access logging to
+stdout, health check event logging, Prometheus metrics, and log level. The
+`container.image` field is where the retagged image produced by this repo is
+referenced.
+
+Envoy Gateway creates the autoscaler and the budget from this resource. The
+replica count is the autoscaler's, set through its minimum and maximum.
 
 
 ## Version Verification
