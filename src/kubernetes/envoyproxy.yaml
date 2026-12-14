@@ -21,7 +21,12 @@ spec:
   provider:
     type: Kubernetes
     kubernetes:
+      # The Deployment, HPA, PDB and Service are named, so what the gateway
+      # creates for this proxy is known in advance and can be declared. Left
+      # unset, each gets a generated name. A fixed name is safe here because
+      # this EnvoyProxy serves exactly one Gateway, the one in gateway.yaml.
       envoyDeployment:
+        name: ${ProjectName}
         strategy:
           type: RollingUpdate
           rollingUpdate:
@@ -71,6 +76,7 @@ spec:
                     topologyKey: topology.kubernetes.io/zone
           tolerations: []
       envoyHpa:
+        name: ${ProjectName}
         minReplicas: ${VendorEnvoyGatewayProxy/HorizontalPodAutoscalerMinReplicas}
         maxReplicas: ${VendorEnvoyGatewayProxy/HorizontalPodAutoscalerMaxReplicas}
         metrics:
@@ -89,8 +95,10 @@ spec:
                 type: Utilization
                 averageUtilization: ${VendorEnvoyGatewayProxy/HorizontalPodAutoscalerMemoryUtilization}
       envoyPDB:
+        name: ${ProjectName}
         maxUnavailable: ${VendorEnvoyGatewayProxy/PodDisruptionBudgetMaxUnavailable}
       envoyService:
+        name: ${ProjectName}
         type: ClusterIP
 
   # --- Worker threads ---
